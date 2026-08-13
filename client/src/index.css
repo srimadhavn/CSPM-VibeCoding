@@ -1,0 +1,246 @@
+:root {
+  --bg-primary: #f8f6f0; /* Soft Warm Cream / Alabaster */
+  --bg-card: #ffffff;    /* Pure Porcelain White */
+  --bg-card-hover: #fcfbf8;
+  --bg-subtle: #f2ede4;
+  --border-glass: rgba(220, 212, 196, 0.7);
+  --border-glow: rgba(217, 119, 6, 0.25);
+  --border-accent: rgba(217, 119, 6, 0.3);
+  --text-primary: #1e293b; /* Deep Charcoal Slate */
+  --text-secondary: #64748b;
+  --text-muted: #94a3b8;
+  --accent-gold: #d97706;  /* Warm Gold Amber */
+  --accent-amber: #b45309;
+  --accent-cyan: #0284c7;  /* Deep Sky Blue */
+  --accent-emerald: #059669;
+  --font-heading: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  --radius-xl: 18px;
+  --radius-lg: 12px;
+  --radius-md: 8px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  min-height: 100vh;
+  overflow-x: hidden;
+  line-height: 1.6;
+  letter-spacing: -0.01em;
+  background-image: 
+    radial-gradient(circle at 10% 10%, rgba(217, 119, 6, 0.04) 0%, transparent 40%),
+    radial-gradient(circle at 90% 15%, rgba(2, 132, 199, 0.05) 0%, transparent 45%),
+    radial-gradient(circle at 50% 90%, rgba(5, 150, 105, 0.04) 0%, transparent 50%);
+  background-attachment: fixed;
+}
+
+h1, h2, h3, h4, .font-heading {
+  font-family: var(--font-heading);
+  color: var(--text-primary);
+  letter-spacing: -0.025em;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f2ede4;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.4);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-gold);
+}
+
+/* React Bits / Bento Grid Light Aesthetics */
+.bento-card {
+  position: relative;
+  background: var(--bg-card);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-xl);
+  padding: 1.35rem;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 16px -2px rgba(30, 41, 59, 0.04), 0 1px 3px rgba(30, 41, 59, 0.02);
+}
+
+.bento-card:hover {
+  border-color: rgba(217, 119, 6, 0.35);
+  box-shadow: 0 8px 24px -4px rgba(30, 41, 59, 0.08);
+}
+
+/* Top Navigation Bar Container - Overflow Visible to Prevent Dropdown Clipping! */
+.bento-nav {
+  position: relative;
+  background: var(--bg-card);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-xl);
+  padding: 1rem 1.35rem;
+  box-shadow: 0 4px 16px -2px rgba(30, 41, 59, 0.04);
+  overflow: visible !important;
+  z-index: 200;
+}
+
+/* Compact Bento Card Item */
+.bento-item {
+  background: #fbf9f4;
+  border: 1px solid rgba(220, 212, 196, 0.6);
+  border-radius: var(--radius-lg);
+  padding: 1rem;
+  transition: all 0.2s ease;
+}
+
+.bento-item:hover {
+  background: #ffffff;
+  border-color: rgba(217, 119, 6, 0.4);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(30, 41, 59, 0.05);
+}
+
+.glass-card, .glass-panel {
+  composes: bento-item;
+}
+
+/* Form Controls & Inputs */
+.bento-input, .glass-input {
+  background: #f8f5ee;
+  border: 1px solid rgba(212, 204, 188, 0.8);
+  color: var(--text-primary);
+  border-radius: var(--radius-md);
+  padding: 0.6rem 0.9rem;
+  outline: none;
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  transition: all 0.2s ease;
+}
+
+.bento-input:focus, .glass-input:focus {
+  border-color: var(--accent-gold);
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.12);
+}
+
+/* Buttons */
+.bento-btn, .glass-btn {
+  background: linear-gradient(135deg, #d97706, #b45309);
+  border: 1px solid #b45309;
+  color: #ffffff;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-md);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.82rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 6px rgba(217, 119, 6, 0.25);
+}
+
+.bento-btn:hover, .glass-btn:hover {
+  background: linear-gradient(135deg, #b45309, #92400e);
+  box-shadow: 0 4px 12px rgba(217, 119, 6, 0.35);
+  transform: translateY(-1px);
+}
+
+.bento-btn-secondary {
+  background: #f4efe6;
+  border: 1px solid rgba(220, 212, 196, 0.8);
+  color: var(--text-primary);
+  padding: 0.5rem 0.9rem;
+  border-radius: var(--radius-md);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.82rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  transition: all 0.2s ease;
+}
+
+.bento-btn-secondary:hover {
+  background: #ffffff;
+  border-color: var(--accent-gold);
+  transform: translateY(-1px);
+}
+
+/* Typography Gradients */
+.text-gradient-cream {
+  color: var(--text-primary);
+}
+
+.text-gradient-gold {
+  background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-cyan {
+  background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Animations */
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+.animate-glow {
+  animation: pulseGlow 3s infinite ease-in-out;
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fadein {
+  animation: fadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* App Container Layout */
+.app-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem;
+}
+
+/* Dashboard Grid Layout */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 1.25rem;
+  margin-top: 1.25rem;
+}
+
+.col-span-12 { grid-column: span 12; }
+.col-span-8 { grid-column: span 8; }
+.col-span-4 { grid-column: span 4; }
+.col-span-6 { grid-column: span 6; }
+
+@media (max-width: 1024px) {
+  .col-span-8, .col-span-4, .col-span-6 {
+    grid-column: span 12;
+  }
+}
+
+
